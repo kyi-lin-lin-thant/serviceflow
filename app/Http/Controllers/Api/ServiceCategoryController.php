@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\PatchServiceCategoryRequest;
-use App\Http\Requests\StoreServiceCategoryRequest;
-use App\Http\Requests\UpdateServiceCategoryRequest;
+use App\Http\Requests\ServiceCategory\PatchServiceCategoryRequest;
+use App\Http\Requests\ServiceCategory\StoreServiceCategoryRequest;
+use App\Http\Requests\ServiceCategory\UpdateServiceCategoryRequest;
 use App\Models\ServiceCategory;
 use Illuminate\Http\JsonResponse;
 

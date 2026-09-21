@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\ServiceCategory;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class PatchServiceCategoryRequest extends FormRequest
+class UpdateServiceCategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -25,23 +25,16 @@ class PatchServiceCategoryRequest extends FormRequest
     {
         return [
             'name' => [
-                'sometimes',
+                'required',
                 'string',
                 'max:255',
                 Rule::unique('service_categories', 'name')
                     ->ignore($this->route('serviceCategory')),
             ],
 
-            'description' => [
-                'sometimes',
-                'nullable',
-                'string',
-            ],
+            'description' => ['nullable', 'string'],
 
-            'status' => [
-                'sometimes',
-                'in:active,inactive',
-            ],
+            'status' => ['required', 'in:active,inactive'],
         ];
     }
 }
