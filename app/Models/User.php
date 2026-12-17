@@ -35,7 +35,7 @@ use Laravel\Sanctum\HasApiTokens;
 /**
  * @property UserRole $role
  */
-#[Fillable(['name', 'email', 'password', 'phone'])]
+#[Fillable(['name', 'email', 'password', 'role', 'phone'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements PasskeyUser
 {

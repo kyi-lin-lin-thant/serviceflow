@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { Bell, CalendarDays, CreditCard, FileText, FolderTree, LayoutGrid, MessageSquare, Receipt, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -22,18 +21,55 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
-];
-
-const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
+        title: 'Notifications',
+        href: '/notifications',
+        icon: Bell,
     },
     {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        title: 'Bookings',
+        href: '/bookings',
+        icon: CalendarDays,
+    },
+    {
+        title: 'Service Jobs',
+        href: '/jobs',
+        icon: CalendarDays,
+    },
+    {
+        title: 'Services',
+        href: '/services',
+        icon: FileText,
+    },
+    {
+        title: 'Categories',
+        href: '/service-categories',
+        icon: FolderTree,
+    },
+    {
+        title: 'Assignments',
+        href: '/job-assignments',
+        icon: Users,
+    },
+    {
+        title: 'Availability',
+        href: '/staff-availability',
+        icon: CalendarDays,
+    },
+    {
+        title: 'Invoices',
+        href: '/invoices',
+        icon: Receipt,
+    },
+    {
+        title: 'Payments',
+        href: '/payments',
+        icon: CreditCard,
+    },
+    {
+        title: 'Reviews',
+        href: '/reviews',
+        icon: MessageSquare,
     },
 ];
 
@@ -57,7 +93,6 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

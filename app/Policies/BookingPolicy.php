@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Enums\UserRole;
 use App\Models\Booking;
 use App\Models\User;
+use App\Enums\BookingStatus;
 
 class BookingPolicy
 {
@@ -51,15 +52,15 @@ class BookingPolicy
             );
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
-    public function delete(User $user, Booking $booking): bool
+    public function cancel(User $user, Booking $booking): bool
     {
         return $user->role === UserRole::MANAGER
-            || (
-                $user->role === UserRole::CUSTOMER
-                && $user->id === $booking->customer_id
-            );
+            && in_array($booking->status, [
+                BookingStatus::PENDING,
+                BookingStatus::CONFIRMED,
+            ], true)
+            && ! $booking->serviceJob()
+                ->whereNotNull('started_at')
+                ->exists();
     }
 }

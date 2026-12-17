@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\JobAssignmentStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -19,6 +20,7 @@ class JobAssignment extends Model
     protected function casts(): array
     {
         return [
+            'status' => JobAssignmentStatus::class,
             'assigned_at' => 'datetime',
             'accepted_at' => 'datetime',
             'unassigned_at' => 'datetime',

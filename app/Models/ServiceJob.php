@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Enums\ServiceJobStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -19,6 +20,7 @@ class ServiceJob extends Model
     protected function casts(): array
     {
         return [
+            'status' => ServiceJobStatus::class,
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
         ];
@@ -37,6 +39,6 @@ class ServiceJob extends Model
      */
     public function jobAssignments(): HasMany
     {
-        return $this->hasMany(JobAssignment::class);
+        return $this->hasMany(JobAssignment::class, 'job_id');
     }
 }
