@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\ServiceCategoryWebController;
 use App\Http\Controllers\Web\BookingWebController;
 use App\Http\Controllers\Web\ServiceJobWebController;
 use App\Http\Controllers\Web\JobAssignmentWebController;
+use App\Http\Controllers\Web\StaffWebController;
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -65,11 +66,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('job-assignments.reassign');
     });
 
-    Route::inertia('staff-availability', 'staff-availability/index')->name('staff-availability.index');
-    Route::inertia('invoices', 'invoices/index')->name('invoices.index');
-    Route::inertia('payments', 'payments/index')->name('payments.index');
-    Route::inertia('reviews', 'reviews/index')->name('reviews.index');
-    Route::inertia('notifications', 'notifications/index')->name('notifications.index');
+    // staff
+    Route::middleware('role:manager')->group(function () {
+        Route::get('staff', [StaffWebController::class, 'index'])
+            ->name('staff.index');
+        Route::post('staff', [StaffWebController::class, 'store'])
+            ->name('staff.store');
+    });
+
+    // Route::inertia('staff-availability', 'staff-availability/index')->name('staff-availability.index');
+    // Route::inertia('invoices', 'invoices/index')->name('invoices.index');
+    // Route::inertia('payments', 'payments/index')->name('payments.index');
+    // Route::inertia('reviews', 'reviews/index')->name('reviews.index');
+    // Route::inertia('notifications', 'notifications/index')->name('notifications.index');
 });
 
 require __DIR__.'/settings.php';
